@@ -6,12 +6,7 @@ import React, { useRef } from "react";
 import AnimatedHeaderSection from "./ui/animated-header-section";
 import AnimatedTextLines from "./ui/animated-text-lines";
 
-const aboutText = `Currently attending SMK Negeri 2 Yogyakarta as a 13th - grade student majoring in Sistem Informasi
-                Jaringan dan Aplikasi (SIJA), which focuses on building, managing, and securing computer networks, as
-                well as developing software applications. Proficient in frontend technologies such as HTML, CSS, React, Next.js, and Tailwind CSS for creating
-                responsive user interfaces, and backend technologies like Node.js, Hono.js, Next.js server actions for building servers and
-                APIs, with MySQL and PostgreSQL for database management. I am passionate about creating user-friendly and efficient web applications, and I always excited to
-                learn and grow in my field.`;
+const aboutText = `Currently pursuing a Bachelor's degree in Information Technology at Universitas Negeri Yogyakarta (Yogyakarta State University), with a strong foundation in software development and computer networking gained from my vocational high school background in Sistem Informasi Jaringan dan Aplikasi (SIJA) at SMK Negeri 2 Yogyakarta. Proficient in frontend technologies such as HTML, CSS, React, Next.js, and Tailwind CSS for building responsive user interfaces, as well as backend technologies like Node.js, Hono.js, and Next.js Server Actions for developing servers and APIs. Experienced in working with MySQL and PostgreSQL for database management. Passionate about building user-friendly and efficient web applications, continuously learning new technologies, and growing as a technology professional.`;
 
 const About = () => {
   const imgRef = useRef<HTMLImageElement>(null);
