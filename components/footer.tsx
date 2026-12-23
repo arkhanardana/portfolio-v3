@@ -60,7 +60,7 @@ export default function Footer() {
         <div className="h-[600px] sticky top-[calc(100dvh-600px)]">
           <Content />
         </div>
-        <div className="absolute left-96 bottom-10 w-full h-fit hidden lg:block z-50 xl:-bottom-10">
+        <div className="absolute left-96 w-full h-fit hidden lg:block z-50">
           <Lanyard position={[0, 0, 16]} gravity={[0, -30, 0]} />
         </div>
       </div>

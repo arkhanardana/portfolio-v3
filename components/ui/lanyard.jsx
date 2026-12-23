@@ -2,8 +2,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Canvas, extend, useThree, useFrame } from "@react-three/fiber";
-import { useGLTF, useTexture, Environment, Lightformer } from "@react-three/drei";
-import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from "@react-three/rapier";
+import { useGLTF, useTexture, Environment, Lightformer, Html } from "@react-three/drei";
+import {
+  BallCollider,
+  CuboidCollider,
+  Physics,
+  RigidBody,
+  useRopeJoint,
+  useSphericalJoint,
+} from "@react-three/rapier";
 import { MeshLineGeometry, MeshLineMaterial } from "meshline";
 
 const cardGLB = "/card.glb";
@@ -13,17 +20,22 @@ import * as THREE from "three";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
-export default function Lanyard({ position = [0, 0, 30], gravity = [0, -40, 0], fov = 20, transparent = true }) {
+export default function Lanyard({
+  position = [0, 0, 30],
+  gravity = [0, -40, 0],
+  fov = 20,
+  transparent = true,
+  hintText = "Drag it!",
+}) {
   return (
     <div className="relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center">
       <Canvas
         camera={{ position: position, fov: fov }}
         gl={{ alpha: transparent }}
-        onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
-      >
+        onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}>
         <ambientLight intensity={Math.PI} />
         <Physics interpolate gravity={gravity} timeStep={1 / 120}>
-          <Band />
+          <Band hintText={hintText} />
         </Physics>
         <Environment blur={0.75}>
           <Lightformer
@@ -60,7 +72,7 @@ export default function Lanyard({ position = [0, 0, 30], gravity = [0, -40, 0], 
   );
 }
 
-function Band({ maxSpeed = 50, minSpeed = 0 }) {
+function Band({ maxSpeed = 50, minSpeed = 0, hintText }) {
   const band = useRef(),
     fixed = useRef(),
     j1 = useRef(),
@@ -83,10 +95,17 @@ function Band({ maxSpeed = 50, minSpeed = 0 }) {
   const { width, height } = useThree((state) => state.size);
   const [curve] = useState(
     () =>
-      new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()])
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(),
+        new THREE.Vector3(),
+        new THREE.Vector3(),
+        new THREE.Vector3(),
+      ]),
   );
   const [dragged, drag] = useState(false);
   const [hovered, hover] = useState(false);
+  // Petunjuk hilang setelah user pertama kali men-drag kartu
+  const [showHint, setShowHint] = useState(true);
 
   useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1]);
   useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1]);
@@ -122,11 +141,15 @@ function Band({ maxSpeed = 50, minSpeed = 0 }) {
     }
     if (fixed.current) {
       [j1, j2].forEach((ref) => {
-        if (!ref.current.lerped) ref.current.lerped = new THREE.Vector3().copy(ref.current.translation());
-        const clampedDistance = Math.max(0.1, Math.min(1, ref.current.lerped.distanceTo(ref.current.translation())));
+        if (!ref.current.lerped)
+          ref.current.lerped = new THREE.Vector3().copy(ref.current.translation());
+        const clampedDistance = Math.max(
+          0.1,
+          Math.min(1, ref.current.lerped.distanceTo(ref.current.translation())),
+        );
         ref.current.lerped.lerp(
           ref.current.translation(),
-          Math.min(1, delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed)))
+          Math.min(1, delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))),
         );
       });
       curve.points[0].copy(j3.current.translation());
@@ -156,7 +179,11 @@ function Band({ maxSpeed = 50, minSpeed = 0 }) {
         <RigidBody position={[1.5, 0, 0]} ref={j3} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[2, 0, 0]} ref={card} {...segmentProps} type={dragged ? "kinematicPosition" : "dynamic"}>
+        <RigidBody
+          position={[2, 0, 0]}
+          ref={card}
+          {...segmentProps}
+          type={dragged ? "kinematicPosition" : "dynamic"}>
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
             scale={2.25}
@@ -166,9 +193,9 @@ function Band({ maxSpeed = 50, minSpeed = 0 }) {
             onPointerUp={(e) => (e.target.releasePointerCapture(e.pointerId), drag(false))}
             onPointerDown={(e) => (
               e.target.setPointerCapture(e.pointerId),
+              setShowHint(false),
               drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())))
-            )}
-          >
+            )}>
             <mesh geometry={nodes.card.geometry}>
               <meshPhysicalMaterial
                 map={materials.base.map}
@@ -179,9 +206,22 @@ function Band({ maxSpeed = 50, minSpeed = 0 }) {
                 metalness={0.8}
               />
             </mesh>
-            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
+            <mesh
+              geometry={nodes.clip.geometry}
+              material={materials.metal}
+              material-roughness={0.3}
+            />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
           </group>
+
+          {/* Label "Drag it!" di bawah kartu, ikut bergerak bersama kartu */}
+          {showHint && (
+            <Html position={[0, -1.7, 0]} center style={{ pointerEvents: "none" }}>
+              <div className="animate-bounce motion-reduce:animate-none select-none whitespace-nowrap rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black shadow-lg">
+                👆 {hintText}
+              </div>
+            </Html>
+          )}
         </RigidBody>
       </group>
       <mesh ref={band}>

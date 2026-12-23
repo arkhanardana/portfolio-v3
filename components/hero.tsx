@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useRef } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
@@ -34,18 +35,17 @@ const Hero = () => {
       <div className="flex flex-col items-center px-10 md:px-10 container mx-auto">
         <div ref={imageRef} className="h-full w-full flex justify-center">
           <Image
-            src="/me.webp"
+            src="/gw.jpeg"
             alt="Arkhan Ardana"
-            width={300}
-            height={300}
+            width={400}
+            height={400}
             className="rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500"
-            priority
           />
         </div>
       </div>
       <AnimatedHeaderSection
-        subTitle={`I'm a Fullstack Developer`}
         title={"Arkhan Ardana"}
+        subTitle={`Hi, I'm a Fullstack Developer`}
         text={`Turning ideas into powerful digital products 
               through code and modern design.`}
         textColor={"text-black"}
