@@ -77,7 +77,8 @@ export const projects: Projects[] = [
   {
     id: 5,
     name: "Satu Langkah",
-    description: "A SaaS platform that connects users with investors for discovering promising projects.",
+    description:
+      "A SaaS platform that connects users with investors for discovering promising projects.",
     href: "https://github.com/arkhanardana/satu-langkah",
     image: "/pro3.png",
     bgImage: "/pro3.png",
@@ -91,7 +92,8 @@ export const projects: Projects[] = [
   {
     id: 6,
     name: "Es Teler Sultan Nafadh",
-    description: "A profile website for a local UMKM to showcase identity, services, and key business info.",
+    description:
+      "A profile website for a local UMKM to showcase identity, services, and key business info.",
     href: "https://estelersultannafadh.vercel.app/",
     image: "/pro4.png",
     bgImage: "/pro4.png",
@@ -104,7 +106,8 @@ export const projects: Projects[] = [
   {
     id: 7,
     name: "Al-Qorni",
-    description: "A profile website for Majelis Ta'lim Al-Qorni to highlight activities and community engagement.",
+    description:
+      "A profile website for Majelis Ta'lim Al-Qorni to highlight activities and community engagement.",
     href: "https://alqorni.vercel.app/",
     image: "/pro5.png",
     bgImage: "/pro5.png",
@@ -123,6 +126,19 @@ export const projects: Projects[] = [
     bgImage: "/yufa.png",
     frameworks: [
       { id: 1, name: "Next.js" },
+      { id: 2, name: "Tailwind CSS" },
+      { id: 3, name: "TypeScript" },
+    ],
+  },
+  {
+    id: 9,
+    name: "Masjid Al Huda Rendeng Kulon",
+    description: "A profile website for Masjid Al Huda Rendeng Kulon",
+    href: "https://masjid-alhuda-rendcom.vercel.app/",
+    image: "/alhuda.png",
+    bgImage: "/alhuda.png",
+    frameworks: [
+      { id: 1, name: "Astro.js" },
       { id: 2, name: "Tailwind CSS" },
       { id: 3, name: "TypeScript" },
     ],
