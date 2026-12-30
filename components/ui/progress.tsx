@@ -8,25 +8,35 @@ const Progress = ({ children }: { children: React.ReactNode }) => {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
+
     const interval = setInterval(() => {
       setProgress((prev) => {
-        if (prev >= 100) {
+        const next = Math.min(prev + Math.random() * 20, 100);
+        if (next >= 100) {
           clearInterval(interval);
-          setTimeout(() => setReady(true), 500);
-          return 100;
+          timeoutId = setTimeout(() => setReady(true), 300);
         }
-        return prev + Math.random() * 15;
+        return next;
       });
-    }, 100);
+    }, 80);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeoutId);
+    };
   }, []);
 
-  if (!ready) {
-    return <PreLoading progress={progress} />;
-  }
-
-  return children;
+  return (
+    <>
+      {!ready && (
+        <div className="fixed inset-0 z-50">
+          <PreLoading progress={progress} />
+        </div>
+      )}
+      {children}
+    </>
+  );
 };
 
 export default Progress;

@@ -1,6 +1,4 @@
-import React from "react";
-import { Link as ScrollLink } from "react-scroll";
-import Lanyard from "@/components/ui/lanyard";
+import { ScrollLink } from "@/components/scroll-link";
 
 const Content = () => {
   return (
@@ -33,17 +31,14 @@ const Nav = () => {
     <div className="flex shrink-0 gap-20">
       <div className="flex flex-col gap-2">
         <h1 className="mb-2 capitalize text-black text-3xl font-semibold">Navigation</h1>
-        {["home", "about", "work", "contact"].map((section, index) => (
+        {["home", "about", "work", "contact"].map((section) => (
           <ScrollLink
-            key={index}
+            key={section}
             to={section}
-            smooth={true}
-            duration={2000}
+            duration={2}
             offset={0}
             className="transition-all duration-300 cursor-pointer hover:text-black/60 capitalize">
-            <p className="text-xl tracking-wider">
-              {section.charAt(0).toUpperCase() + section.slice(1)}
-            </p>
+            <p className="text-xl tracking-wider">{section}</p>
           </ScrollLink>
         ))}
       </div>
@@ -59,9 +54,6 @@ export default function Footer() {
       <div className="relative h-[calc(100dvh+600px)] -top-[100dvh]">
         <div className="h-[600px] sticky top-[calc(100dvh-600px)]">
           <Content />
-        </div>
-        <div className="absolute left-96 w-full h-fit hidden lg:block z-50">
-          <Lanyard position={[0, 0, 16]} gravity={[0, -30, 0]} />
         </div>
       </div>
     </div>
